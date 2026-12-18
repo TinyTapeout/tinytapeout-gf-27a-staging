@@ -118,11 +118,6 @@ jobs:
         working-directory: tt-multiplexer/ol2/tt_top
         run: nix-shell $GITHUB_WORKSPACE/tt-multiplexer/shell.nix --run "python build.py"
 
-      - name: Create empty spef file if missing (temporary workaround)
-        run: |
-          LATEST_RUN=$(find tt-multiplexer/ol2/tt_top/runs -name 'RUN_*' | sort | tail -n 1)
-          if [ ! -d "$LATEST_RUN/final/spef" ]; then mkdir -p "$LATEST_RUN/final/spef"; fi
-
       - name: Copy final results
         run: python ./tt/configure.py --copy-final-results
 
